@@ -1,9 +1,8 @@
 import React from 'react'
 
-const Task = () => {
-  return (
-    <div>Task</div>
-  )
+const Task = (props) => {
+  return <li key={props.kalit}>{props.name}</li>
+
 }
 
 export default Task
