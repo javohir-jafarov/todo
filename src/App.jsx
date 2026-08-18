@@ -7,6 +7,9 @@ const App = () => {
     document.getElementById('taskInput').value = ''
     setTasks(t => [...t, taskInput])
   }
+  let handleRemove = (e) => {
+    setTasks(t => t.filter((_, i) => (i !== e)))
+  }
   return (
     <div className='flex flex-col w-fit mx-auto bg-[#00000080] p-4 rounded-2xl'>
       <div className=''>
@@ -14,7 +17,7 @@ const App = () => {
         <input className='border-b-[red] type="text' id='taskInput' /> 
         <button onClick={handleAdd}>Add</button>
         <ul>
-          {tasks.map(((task, index) => (<Task kalit={index} name={task}/>)))}
+          {tasks.map(((task, index) => (<Task onClick={() => {handleRemove(index)}} kalit={index} name={task}/>)))}
         </ul>
         
       </div>

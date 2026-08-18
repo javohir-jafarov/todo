@@ -1,7 +1,7 @@
 import React from 'react'
 
 const Task = (props) => {
-  return <li key={props.kalit}>{props.name}</li>
+  return <li onClick={props.onClick} key={props.kalit}>{props.name}</li>
 
 }
 
