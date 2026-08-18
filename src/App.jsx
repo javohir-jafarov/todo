@@ -1,17 +1,18 @@
 import React, {useState} from 'react'
 import Task from './components/Task'
 const App = () => {
-  let [tasks, setTasks] = useState(['shower', 'fix phone'])  
+  let [tasks, setTasks] = useState([])  
   let handleAdd = () => {
     let taskInput = document.getElementById('taskInput').value
     document.getElementById('taskInput').value = ''
     setTasks(t => [...t, taskInput])
   }
   return (
-    <div>
+    <div className='flex flex-col w-fit mx-auto bg-[#00000080] p-4 rounded-2xl'>
       <div className=''>
         <h1>To-Do</h1>
-        <input type="text" id='taskInput'/> <button onClick={handleAdd}>Add</button>
+        <input className='border-b-[red] type="text' id='taskInput' /> 
+        <button onClick={handleAdd}>Add</button>
         <ul>
           {tasks.map(((task, index) => (<Task kalit={index} name={task}/>)))}
         </ul>
