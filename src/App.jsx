@@ -11,12 +11,12 @@ const App = () => {
     setTasks(t => t.filter((_, i) => (i !== e)))
   }
   return (
-    <div className='flex flex-col w-fit mx-auto bg-[#00000080] p-4 rounded-2xl'>
+    <div className='flex flex-col max-w-[500px] mx-auto bg-[#00000080] p-4 rounded-2xl'>
       <div className=''>
-        <h1>To-Do</h1>
-        <input className='border-b-[red] type="text' id='taskInput' /> 
+        <h1 className='text-center'>To-Do</h1><br />
+        <input className='' type="text" placeholder='Add Task...' id='taskInput' /> 
         <button onClick={handleAdd}>Add</button>
-        <ul>
+        <ul className='flex flex-col gap-4'>
           {tasks.map(((task, index) => (<Task onClick={() => {handleRemove(index)}} kalit={index} name={task}/>)))}
         </ul>
         
