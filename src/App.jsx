@@ -7,9 +7,10 @@ const App = () => {
     document.getElementById('taskInput').value = ''
     setTasks(t => [...t, taskInput])
   }
-  let handleRemove = (e) => {
-    setTasks(t => t.filter((_, i) => (i !== e)))
-  }
+  // let handleRemove = (e) => {
+  //   setTasks(t => t.filter((_, i) => (i !== e)))
+  // }
+  
   return (
     <div className='flex flex-col max-w-[500px] mx-auto bg-[#00000080] p-4 rounded-2xl'>
       <div className=''>
@@ -17,7 +18,7 @@ const App = () => {
         <input className='' type="text" placeholder='Add Task...' id='taskInput' /> 
         <button onClick={handleAdd}>Add</button>
         <ul className='flex flex-col gap-4'>
-          {tasks.map(((task, index) => (<Task onClick={() => {handleRemove(index)}} kalit={index} name={task}/>)))}
+          {tasks.map(((task, index) => (<Task  onClick={() => {handleRemove(index)}} kalit={index} name={task}/>)))}
         </ul>
         
       </div>
